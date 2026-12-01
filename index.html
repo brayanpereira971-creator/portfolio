@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brayan Santos — Portfólio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Sora:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>:root{color-scheme:light}body{margin:0}</style>
+</head>
+<body>
+<style id="st">/* Identidade BYN: violeta + tinta + lavanda. Monograma em Sora, textos em Montserrat. O quadrado do ponto final é o motivo que se repete. */
+:root{
+  --bg:#ffffff; --surface:#ffffff; --fg:#14101f; --muted:#6a6578; --line:#e5e1ee; --accent:#5b2fc9; --accent-fg:#ffffff; --brand:#5b2fc9;
+  --frame:#14101f;
+  --display:'Sora','Montserrat','Helvetica Neue',Arial,sans-serif;
+  --body:'Montserrat','Helvetica Neue',Arial,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --max:1120px;
+  color-scheme:light;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.7;font-weight:400;-webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,h4,p,ul,figure,dl,dd{margin:0}
+ul{padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:var(--max);margin-inline:auto}
+h1,h2{font-family:var(--display)}
+.mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* marca */
+.lg-v{fill:var(--brand)} .lg-k{fill:var(--fg)}
+.lockup{--s:1;display:inline-flex;align-items:center;gap:calc(14px*var(--s));text-decoration:none;color:var(--fg)}
+.lockup .lg{height:calc(46px*var(--s));aspect-ratio:195/78;width:auto;flex:none}
+.lockup .vr{width:1px;align-self:stretch;background:var(--muted);opacity:.45;margin-block:calc(4px*var(--s))}
+.lockup .who{display:flex;flex-direction:column;gap:calc(9px*var(--s));min-width:0}
+.lockup .who b{font-weight:600;font-size:calc(21px*var(--s));letter-spacing:.02em;line-height:1}
+.lockup .who i{font-style:normal;font-weight:400;font-size:calc(11px*var(--s));letter-spacing:.32em;line-height:1;color:var(--muted)}
+.hero h1 span::after,.sec-head h2::after,.proj-head h2::after,.contact h2::after{content:"";display:inline-block;width:.13em;height:.13em;background:var(--brand);margin-left:.06em}
+
+/* topo */
+.top{display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-between;align-items:center;padding-block:28px}
+.top .lockup{--s:.6}
+.top nav{display:flex;flex-wrap:wrap;gap:6px 28px}
+.top nav a{font-size:.88rem;font-weight:400;text-decoration:none;color:var(--muted);padding:4px 0;transition:color .2s}
+.top nav a:hover{color:var(--fg)}
+
+/* hero */
+.hero{padding-block:clamp(48px,9vw,128px) clamp(56px,9vw,128px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:clamp(32px,6vw,96px);align-items:end}
+.hero h1{font-weight:600;line-height:.94;letter-spacing:-.045em;font-size:clamp(3.3rem,11.5vw,9rem);text-wrap:balance}
+.hero h1 span{display:block;font-weight:300;color:var(--muted)}
+.hero .lede{margin-top:clamp(24px,4vw,44px);max-width:30rem;font-size:clamp(1.05rem,1.6vw,1.25rem);line-height:1.6;color:var(--fg);font-weight:300}
+.titleblock{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;font-size:.85rem}
+.titleblock .pic{grid-column:1/-1;aspect-ratio:4/4.8;overflow:hidden;background:var(--line);border-radius:2px}
+.titleblock .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.titleblock .cell{min-width:0}
+.titleblock .cell.full{grid-column:1/-1}
+.titleblock .cell b{display:block;font-weight:500;font-size:.92rem;line-height:1.35;overflow-wrap:anywhere}
+.titleblock .cell .mono{display:block;font-size:.66rem;margin-bottom:3px}
+
+/* seções */
+section{padding-block:clamp(72px,10vw,150px);border-top:1px solid var(--line)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:clamp(36px,6vw,80px)}
+.sec-head h2{font-weight:300;font-size:clamp(2.2rem,5.6vw,4rem);letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px)}
+.about .big{font-family:var(--display);font-size:clamp(1.6rem,3.2vw,2.5rem);line-height:1.22;font-weight:300;letter-spacing:-.025em;max-width:20ch}
+.about p{max-width:60ch;color:var(--fg);font-weight:300;font-size:1.05rem}
+.about p+p{margin-top:1.2em}
+
+/* índice de projetos */
+.index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,72px) clamp(16px,3vw,40px)}
+.index a{display:flex;flex-direction:column;gap:6px;text-decoration:none;min-width:0}
+.index .th{aspect-ratio:4/3;overflow:hidden;background:#fff;border-radius:2px;margin-bottom:12px}
+.index .th img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.index a:hover .th img{transform:scale(1.035)}
+.index .t{font-family:var(--display);font-weight:400;font-size:clamp(1.2rem,2vw,1.55rem);letter-spacing:-.02em;line-height:1.25}
+.index a:hover .t{color:var(--brand)}
+
+/* projetos */
+.proj{padding-block:clamp(72px,10vw,150px);border-top:1px solid var(--line)}
+.proj-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);margin-bottom:clamp(32px,5vw,64px);align-items:start}
+.proj-head h2{font-weight:300;font-size:clamp(2.2rem,5.2vw,3.9rem);letter-spacing:-.035em;line-height:1.05;text-wrap:balance;margin-top:14px}
+.proj-head p{max-width:58ch;font-weight:300;font-size:1.05rem}
+.proj-head p+p{margin-top:1.1em}
+.tags{display:flex;flex-wrap:wrap;margin-top:22px}
+.tags li{font-family:var(--mono);font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.tags li+li::before{content:"/";margin:0 .8em;opacity:.5}
+.sub{font-weight:500;font-size:1.1rem;letter-spacing:-.005em;margin:clamp(48px,7vw,88px) 0 18px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.sub:first-of-type{margin-top:0}
+.sub-text{max-width:68ch;margin-bottom:28px;font-weight:300;font-size:1.02rem}
+.grid{display:grid;gap:clamp(12px,1.8vw,24px)}
+.grid+.grid{margin-top:clamp(12px,1.8vw,24px)}
+.g1{grid-template-columns:minmax(0,1fr)}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.span2{grid-column:span 2}
+.shot{min-width:0}
+.shot button{all:unset;display:block;width:100%;cursor:zoom-in;background:#fff;border-radius:2px;overflow:hidden}
+.shot button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.shot img{width:100%}
+.shot figcaption{padding-top:9px;font-family:var(--mono);font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.empty-note{padding:48px 0;color:var(--muted)}
+
+/* experiência */
+.xp li{display:grid;grid-template-columns:minmax(120px,.3fr) minmax(0,1fr);gap:8px clamp(20px,4vw,64px);padding-block:clamp(22px,3vw,36px);border-top:1px solid var(--line)}
+.xp li:last-child{border-bottom:1px solid var(--line)}
+.xp h3{font-weight:600;font-size:1.08rem;line-height:1.3;letter-spacing:-.01em;margin-bottom:6px}
+.xp .when{font-family:var(--mono);font-size:.74rem;letter-spacing:.07em;color:var(--muted);text-transform:uppercase}
+.xp p{max-width:68ch;font-weight:300}
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:clamp(36px,5vw,64px)}
+.edu div{padding-top:14px;border-top:1px solid var(--fg)}
+.edu b{display:block;font-weight:500;line-height:1.4;margin-top:6px}
+
+/* habilidades */
+.skills{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(36px,7vw,112px)}
+.bars{display:grid;gap:22px}
+.bar .row{font-size:.86rem;font-weight:500;letter-spacing:.02em;margin-bottom:9px}
+.bar .track{height:2px;background:var(--line);position:relative;overflow:hidden}
+.bar .track i{position:absolute;inset:0 auto 0 0;width:var(--v);background:var(--fg)}
+.courses li{padding:16px 0;border-bottom:1px solid var(--line);display:flex;gap:18px;align-items:baseline;font-weight:300}
+.courses li:first-child{border-top:1px solid var(--line)}
+.courses .mono{min-width:64px;color:var(--fg)}
+.skills h3.mono{margin-bottom:16px}
+
+/* contato */
+.contact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
+.contact h2{font-weight:300;font-size:clamp(2.6rem,8vw,6.2rem);letter-spacing:-.04em;line-height:.98;text-wrap:balance}
+.contact li{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:18px 0;border-top:1px solid var(--line)}
+.contact li:last-child{border-bottom:1px solid var(--line)}
+.contact li b{font-weight:500;overflow-wrap:anywhere;user-select:all}
+.btn{font:inherit;font-family:var(--mono);font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--fg);padding:6px 14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+footer{border-top:1px solid var(--line);padding-block:28px 44px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+footer .lockup{--s:.7}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(8,6,14,.94);display:none;flex-direction:column;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.lb.on{display:flex}
+.lb .stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;background:#fff}
+.lb .bar2{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;color:#d6d3df;padding-top:14px;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+.lb .btn{color:#eeebf6;border-color:#6d6780}
+.lb .btn:hover{background:#eeebf6;color:#14101f}
+.lb .ctl{display:flex;gap:8px}
+
+@media (max-width:900px){
+  .hero-grid,.about,.proj-head,.skills,.contact{grid-template-columns:minmax(0,1fr)}
+  .titleblock{max-width:420px}
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .edu{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  .index,.g2,.g3{grid-template-columns:minmax(0,1fr)}
+  .span2{grid-column:auto}
+  .xp li{grid-template-columns:minmax(0,1fr)}
+  .top .lockup .who i{letter-spacing:.22em}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.index .th img{transition:none}}
+
+/* ---------- edição (somente quem pode editar a página) ---------- */
+.grid+.grid{margin-top:16px}
+.empty-note{border:2px dashed var(--line);padding:32px;text-align:center;color:var(--muted)}
+.ed-tools{display:none;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:20px;padding:10px 12px;border:1px dashed var(--accent);background:var(--surface)}
+.editing .ed-tools{display:flex}
+.ed-tools .mono{margin-right:auto;color:var(--accent)}
+.edbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;flex-wrap:wrap;gap:8px 10px;justify-content:center;align-items:center;
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  background:var(--surface);border-top:1px solid var(--line)}
+.edbar .st{font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);min-width:0}
+body.has-bar{padding-bottom:72px}
+.btn.pri{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.btn.danger:hover{background:#b3261e;border-color:#b3261e;color:#fff}
+.btn[disabled]{opacity:.5;cursor:default}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(10,12,14,.72);display:none;overflow:auto;
+  padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.modal.on{display:block}
+.modal form{max-width:680px;margin:16px auto;background:var(--surface);border:1px solid var(--line);padding:clamp(16px,3vw,26px);display:grid;gap:16px}
+.modal h2{font-size:1.4rem;font-weight:700;letter-spacing:-.01em}
+.modal label{display:grid;gap:6px;font-size:.8rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.modal input[type=text],.modal textarea,.modal select{font:inherit;font-size:1rem;font-weight:400;letter-spacing:0;text-transform:none;color:var(--fg);background:var(--bg);border:1px solid var(--line);padding:9px 10px;width:100%;border-radius:0}
+.modal textarea{min-height:150px;resize:vertical}
+.modal .hint{font-size:.78rem;font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;padding:8px;border:1px solid var(--line);background:var(--bg)}
+.row img{width:64px;height:48px;object-fit:cover;background:#fff;border:1px solid var(--line)}
+.row .f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0}
+.row .f input[type=text]{flex:1 1 160px;min-width:0}
+.row .chk{display:flex;gap:6px;align-items:center;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;font-weight:500;flex-direction:row}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;align-items:center}
+.actions .msg{margin-right:auto;font-size:.82rem;color:var(--muted);min-width:0}
+.actions .msg.err{color:#b3261e}
+.modal .gal{display:grid;gap:16px}
+</style>
+<div id="site"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<g>
+<g id="glyph-0-0">
+<path d="M 18.296875 0.390625 L 18.296875 -8.15625 L 38.59375 -8.15625 C 42.5 -8.15625 45.53125 -9.265625 47.6875 -11.484375 C 49.84375 -13.703125 50.921875 -16.671875 50.921875 -20.390625 C 50.921875 -24.171875 49.859375 -27.132812 47.734375 -29.28125 C 45.617188 -31.4375 42.570312 -32.515625 38.59375 -32.515625 L 18.296875 -32.515625 L 18.296875 -38.890625 L 37.203125 -38.890625 C 41.835938 -38.890625 45.925781 -38.320312 49.46875 -37.1875 C 53.019531 -36.0625 55.804688 -34.1875 57.828125 -31.5625 C 59.847656 -28.945312 60.859375 -25.390625 60.859375 -20.890625 L 60.859375 -19.5 C 60.859375 -15.25 59.992188 -11.648438 58.265625 -8.703125 C 56.546875 -5.753906 53.929688 -3.5 50.421875 -1.9375 C 46.910156 -0.382812 42.503906 0.390625 37.203125 0.390625 Z M 10.546875 0.390625 L 10.546875 -73 L 20.28125 -73 L 20.28125 0.390625 Z M 18.296875 -34.3125 L 18.296875 -40.671875 L 35.90625 -40.671875 C 40.007812 -40.671875 43.039062 -41.78125 45 -44 C 46.957031 -46.226562 47.9375 -49.066406 47.9375 -52.515625 C 47.9375 -56.023438 46.957031 -58.890625 45 -61.109375 C 43.039062 -63.335938 40.007812 -64.453125 35.90625 -64.453125 L 18.296875 -64.453125 L 18.296875 -73 L 34.21875 -73 C 42.164062 -73 48.09375 -71.320312 52 -67.96875 C 55.914062 -64.625 57.875 -59.800781 57.875 -53.5 L 57.875 -52.109375 C 57.875 -47.671875 56.878906 -44.140625 54.890625 -41.515625 C 52.910156 -38.898438 50.144531 -37.046875 46.59375 -35.953125 C 43.039062 -34.859375 38.914062 -34.3125 34.21875 -34.3125 Z M 18.296875 -34.3125 "/>
+</g>
+<g id="glyph-1-0">
+<path d="M 19.734375 -22.59375 L 1.265625 -58.078125 L 9.390625 -58.078125 L 24.984375 -27.6875 L 21.953125 -28.5625 L 31.34375 -28.5625 L 28.171875 -27.6875 L 42.796875 -58.078125 L 50.4375 -58.078125 L 33.09375 -22.59375 Z M 22.59375 0 L 22.59375 -24.1875 L 30.234375 -24.1875 L 30.234375 0 Z M 22.59375 0 "/>
+</g>
+<g id="glyph-1-1">
+<path d="M 8.4375 0 L 8.4375 -58.078125 L 21.15625 -58.078125 L 50.6875 -7 L 53.234375 -7 L 51.640625 -5.5625 L 51.640625 -58.078125 L 59.109375 -58.078125 L 59.109375 0 L 46.21875 0 L 16.703125 -51.078125 L 14.15625 -51.078125 L 15.75 -52.515625 L 15.75 0 Z M 8.4375 0 "/>
+</g>
+</g>
+</defs><symbol id="lg-mono" viewBox="19 12.5 195 78">
+<g class="lg-v">
+<use href="#glyph-0-0" x="11.331835" y="87.822477"/>
+</g>
+<g class="lg-v">
+<use href="#glyph-1-0" x="78.963022" y="87.822477"/>
+<use href="#glyph-1-1" x="130.84012" y="87.822477"/>
+</g>
+<path fill-rule="evenodd" class="lg-k"       d="M 199.348005 28.660166 L 211.346676 28.660166 L 211.346676 40.658837 L 199.348005 40.658837 Z M 199.348005 28.660166 " transform="matrix(0.994576, 0, 0, -0.994576, 0.241017, 116.723471)"/>
+</symbol></svg>
+<div class="wrap">
+<header class="top">
+<a id="topo" href="#topo" aria-label="Brayan, Arquitetura. Início"><span class="lockup " style="--s:.62"><svg class="lg" viewBox="19 12.5 195 78" role="img" aria-label="BYN"><use href="#lg-mono"/></svg><span class="vr"></span><span class="who"><b>BRAYAN</b><i>ARQUITETURA</i></span></span></a>
+<nav aria-label="Seções">
+<a href="#sobre">Sobre</a>
+<a href="#projetos">Projetos</a>
+<a href="#experiencia">Experiência</a>
+<a href="#habilidades">Habilidades</a>
+<a href="#contato">Contato</a>
+</nav>
+</header>
+</div>
+<div class="wrap">
+<div class="hero" style="margin-top:0">
+<div class="hero-grid">
+<div>
+<p class="mono" style="margin-bottom:18px">Portfólio Arq &amp; Urb · 2026</p>
+<h1>Brayan<span>Santos</span></h1>
+<p class="lede">Estudante de Arquitetura e Urbanismo, em busca de uma arquitetura funcional, contemporânea e centrada nas pessoas.</p>
+</div>
+<aside aria-label="Selo da prancha" class="titleblock">
+<div class="pic"><img alt="Retrato de Brayan Santos" src="img/retrato.jpg"/></div>
+<div class="cell full"><span class="mono">Autor</span><b>Brayan Santos Pereira Araújo</b></div>
+<div class="cell"><span class="mono">Formação</span><b>Arquitetura e Urbanismo</b></div>
+<div class="cell"><span class="mono">Instituição</span><b>UNIP, campus Marquês</b></div>
+<div class="cell"><span class="mono">Semestre</span><b>9º</b></div>
+<div class="cell"><span class="mono">Ano</span><b>2026</b></div>
+</aside>
+</div>
+</div>
+</div>
+<div class="wrap">
+<section id="sobre">
+<div class="sec-head"><h2>Sobre mim</h2><span class="mono">Prancha 00</span></div>
+<div class="about">
+<p class="big">Aliando conhecimento técnico à sensibilidade espacial.</p>
+<div>
+<p>Olá, meu nome é Brayan Santos. Sou estudante de Arquitetura e Urbanismo na Universidade Paulista (UNIP), campus Marquês, atualmente cursando o 9º semestre.</p>
+<p>Ao longo da minha formação, desenvolvi habilidades em projeto arquitetônico e representação gráfica, aliando conhecimento técnico à sensibilidade espacial.</p>
+<p>Profissionalmente, atuei na MNBR Arquitetos no acompanhamento de obras, na IT Arquitetos no desenvolvimento de projetos para clínicas e no Grupo Nortis com gerenciamento e coordenação de projetos, experiências que fortaleceram minha visão técnica e integração entre disciplinas.</p>
+<p>Busco desenvolver uma arquitetura funcional, contemporânea e centrada nas pessoas, contribuindo para a criação de espaços mais humanos e significativos.</p>
+</div>
+</div>
+</section>
+</div>
+<div class="wrap">
+<section id="projetos" style="border-bottom:0;padding-bottom:clamp(28px,4vw,48px)">
+<div class="sec-head"><h2>Projetos</h2><span class="mono" id="count">4 pranchas</span></div>
+<nav aria-label="Índice de projetos" class="index" id="idx"></nav>
+</section>
+</div>
+<!-- 1. DUBAI -->
+<div class="wrap">
+
+<div id="projlist"></div></div>
+<!-- 2. DETALHES -->
+
+<!-- 3. PARTICIPAÇÕES -->
+
+<!-- 4. ALLIANCE -->
+
+<!-- EXPERIÊNCIA -->
+<div class="wrap">
+<section id="experiencia">
+<div class="sec-head"><h2>Experiência profissional</h2><span class="mono">Estágios</span></div>
+<ul class="xp">
+<li>
+<div><span class="when">Atualmente</span></div>
+<div><h3>Acampoi</h3><p>Atuação no desenvolvimento e detalhamento de projetos arquitetônicos, elaboração de desenhos técnicos, modelagem 3D e documentação. Apoio na organização e compatibilização de projetos, utilizando ferramentas como AutoCAD e SketchUp.</p></div>
+</li>
+<li>
+<div><span class="when">10/2026</span></div>
+<div><h3>Speed Construtora</h3><p>Desenvolvimento de projetos para obras de pequeno porte, academias e edifícios verticais. Utilizando o ArchiCAD, fui responsável por todo o ciclo projetual, desde a concepção arquitetônica inicial e elaboração de plantas, até o detalhamento do projeto executivo e a produção de renders.</p></div>
+</li>
+<li>
+<div><span class="when">06/2026</span></div>
+<div><h3>FGMF Arquitetos</h3><p>Auxílio no desenvolvimento de projetos de edificações, com foco em modelagem 3D, estudos preliminares, detalhamentos e desenhos técnicos. Participo da produção de apresentações, pesquisas de referências e materiais gráficos, contribuindo para o atendimento dos prazos e diretrizes da equipe. Também apoio a organização documental e o desenvolvimento técnico dos projetos.</p></div>
+</li>
+<li>
+<div><span class="when">2025 – 2026</span></div>
+<div><h3>Grupo Nortis</h3><p>Participação no acompanhamento e desenvolvimento de projetos imobiliários residenciais, apoiando análises arquitetônicas e processos técnicos relacionados às etapas de projeto e incorporação. Experiência voltada à compreensão do fluxo profissional entre concepção, compatibilização e execução de empreendimentos.</p></div>
+</li>
+<li>
+<div><span class="when">2023 – 2025</span></div>
+<div><h3>CET, Companhia de Engenharia de Tráfego</h3><p>Apoio à análise de projetos urbanos e viários. Atuação na verificação de acessos, fluxos de veículos e pedestres, contribuindo para o entendimento dos processos de mobilidade urbana e aprovação de projetos em São Paulo.</p></div>
+</li>
+<li>
+<div><span class="when">2022 – 2023</span></div>
+<div><h3>MNBR Arquitetura</h3><p>Auxílio no desenvolvimento de projetos e acompanhamento de obras, com suporte às etapas executivas e entendimento dos processos construtivos e da relação entre projeto e execução.</p></div>
+</li>
+</ul>
+<div class="edu">
+<div><span class="mono">2021</span><b>E.E. EMEF Paul Hugon</b></div>
+<div><span class="mono">2021</span><b>Técnico de Edificações · ETEC Mandaqui</b></div>
+<div><span class="mono">2027</span><b>Graduação em Arquitetura &amp; Urbanismo · atualmente no 9º semestre</b></div>
+</div>
+</section>
+</div>
+<!-- HABILIDADES -->
+<div class="wrap">
+<section id="habilidades">
+<div class="sec-head"><h2>Habilidades e cursos</h2><span class="mono">Software</span></div>
+<div class="skills">
+<div class="bars">
+<div class="bar"><div class="row">AutoCAD</div><div aria-label="AutoCAD, nível avançado" class="track" role="img"><i style="--v:92%"></i></div></div>
+<div class="bar"><div class="row">SketchUp</div><div aria-label="SketchUp, nível avançado" class="track" role="img"><i style="--v:85%"></i></div></div>
+<div class="bar"><div class="row">QGIS</div><div aria-label="QGIS, nível intermediário a avançado" class="track" role="img"><i style="--v:82%"></i></div></div>
+<div class="bar"><div class="row">Office</div><div aria-label="Office, nível avançado" class="track" role="img"><i style="--v:100%"></i></div></div>
+<div class="bar"><div class="row">ArchiCAD</div><div aria-label="ArchiCAD, nível intermediário" class="track" role="img"><i style="--v:65%"></i></div></div>
+<div class="bar"><div class="row">Revit</div><div aria-label="Revit, nível intermediário" class="track" role="img"><i style="--v:65%"></i></div></div>
+<div class="bar"><div class="row">Affinity</div><div aria-label="Affinity, nível básico a intermediário" class="track" role="img"><i style="--v:42%"></i></div></div>
+<div class="bar"><div class="row">D5 Render</div><div aria-label="D5 Render, nível básico" class="track" role="img"><i style="--v:32%"></i></div></div>
+</div>
+<div>
+<h3 class="mono" style="margin-bottom:14px">Cursos</h3>
+<ul class="courses">
+<li><span class="mono">EIXO</span><span>Archicad na prática 3.0</span></li>
+<li><span class="mono">SPBIM</span><span>BIM: Tudo o que você precisa saber</span></li>
+<li><span class="mono">SPBIM</span><span>REVIT: Do básico ao intermediário</span></li>
+<li><span class="mono">UNICTE</span><span>Como Usar Madeira Engenheirada em Projetos</span></li>
+<li><span class="mono">UNICTE</span><span>Aplicação da Norma de Garantias ABNT NBR 17170</span></li>
+</ul>
+</div>
+</div>
+</section>
+</div>
+<!-- CONTATO -->
+<div class="wrap">
+<section id="contato">
+<div class="contact">
+<h2>Vamos conversar sobre projeto</h2>
+<ul>
+<li><span class="mono">E-mail</span><b id="mail">brayanpereira971@gmail.com</b><button class="btn" data-copy="brayanpereira971@gmail.com" type="button">Copiar</button></li>
+<li><span class="mono">WhatsApp</span><b id="tel">(11) 94231-2603</b><button class="btn" data-copy="(11) 94231-2603" type="button">Copiar</button></li>
+</ul>
+</div>
+</section>
+<footer><span class="lockup " style="--s:.8"><svg class="lg" viewBox="19 12.5 195 78" role="img" aria-label="BYN"><use href="#lg-mono"/></svg><span class="vr"></span><span class="who"><b>BRAYAN</b><i>ARQUITETURA</i></span></span><span class="mono">Portfólio Arq &amp; Urb · 2026</span></footer>
+</div>
+<div aria-label="Imagem ampliada" aria-modal="true" class="lb" id="lb" role="dialog">
+<div class="stage"><img alt="" id="lbimg"/></div>
+<div class="bar2"><span id="lbcap"></span><span class="ctl"><button class="btn" id="lbprev" type="button">Anterior</button><button class="btn" id="lbnext" type="button">Próxima</button><button class="btn" id="lbclose" type="button">Fechar</button></span></div>
+</div>
+</div>
+<script id="state" type="application/json">{"projects": [{"id": "dubai", "title": "Apartamento Dubai", "tags": ["ArchiCAD", "D5 Render", "Marcenaria", "BIM"], "paras": ["O projeto do Apto Dubai harmoniza a sofisticação urbana com o romantismo do mobiliário provençal, transformando uma planta de dois quartos e dois banheiros em um refúgio de serenidade. O grande desafio técnico concentrou-se na sala e na cozinha estreita, solucionadas através de uma marcenaria planejada com molduras clássicas que otimizou o fluxo e a sensação de amplitude do espaço corredor.", "Para garantir a máxima precisão executiva e a compatibilização dos detalhes ornamentais, toda a modelagem, plantas técnicas e vistas detalhadas foram desenvolvidas em ArchiCAD. O resultado é a fusão perfeita entre a eficiência do sistema BIM e a delicadeza estética atemporal."], "thumb": "img/dubai-sala-1.jpg", "thumbPos": "", "blocks": [{"t": "grid", "cols": 1, "items": [{"src": "img/dubai-planta.jpg", "alt": "Planta do Apartamento Dubai com terraço, estar, cozinha, jantar, dormitório, suíte e dois banheiros", "cap": "Planta", "span": false}]}, {"t": "grid", "cols": 2, "items": [{"src": "img/dubai-sala-1.jpg", "alt": "Render da sala com marcenaria branca, mesa de jantar em mármore e banco estofado", "cap": "Render · vista da sala", "span": false}, {"src": "img/dubai-sala-2.jpg", "alt": "Render do estar com sofá rosado, painel de TV e janela ao fundo", "cap": "Render · estar", "span": false}, {"src": "img/dubai-cozinha.jpg", "alt": "Render da cozinha linear com armários brancos de moldura clássica", "cap": "Render · vista da cozinha", "span": true}]}, {"t": "grid", "cols": 1, "items": [{"src": "img/dubai-corte-a.jpg", "alt": "Corte A do apartamento", "cap": "Corte A", "span": false}]}, {"t": "grid", "cols": 2, "items": [{"src": "img/dubai-corte-b.jpg", "alt": "Corte B do apartamento", "cap": "Corte B", "span": false}, {"src": "img/dubai-corte-c.jpg", "alt": "Corte C do apartamento", "cap": "Corte C", "span": false}]}], "custom": false}, {"id": "detalhes", "title": "Detalhes construtivos", "tags": ["Revit", "Compatibilização", "Caderno de detalhes"], "paras": ["Durante minha experiência no Grupo Nortis, atuei no desenvolvimento técnico de projetos de grande porte, com foco na compatibilização de disciplinas para mitigar interferências antes da etapa de obra. Fui responsável pela elaboração do Caderno de Detalhes da empresa, padronizando soluções executivas complexas, de fachadas a áreas molhadas, o que unificou a linguagem gráfica do escritório e garantiu a fidelidade construtiva no canteiro de obras."], "thumb": "img/detalhe-banho.jpg", "thumbPos": "", "blocks": [{"t": "sub", "title": "Detalhe de banho tipo", "meta": ""}, {"t": "grid", "cols": 1, "items": [{"src": "img/detalhe-banho.jpg", "alt": "Prancha de detalhe de banho tipo com planta, cortes, perspectivas de osso e impermeabilização", "cap": "Banho tipo · planta, cortes A e B, impermeabilização", "span": false}]}, {"t": "sub", "title": "Detalhe de guarita", "meta": ""}, {"t": "grid", "cols": 2, "items": [{"src": "img/detalhe-guarita-1.jpg", "alt": "Planta da guarita com antecâmara e intertravamento de portas blindadas", "cap": "Guarita · planta, esc. 1:25", "span": true}, {"src": "img/detalhe-guarita-2.jpg", "alt": "Vista da porta blindada e planta da guarita", "cap": "Porta blindada e planta, esc. 1:20", "span": false}, {"src": "img/detalhe-guarita-3.jpg", "alt": "Cortes A e B da guarita, vista do passa pizza e detalhe de vidro blindado com alvenaria", "cap": "Cortes, passa pizza e vidro blindado", "span": false}]}], "custom": false}, {"id": "participacoes", "title": "Participações em projetos", "tags": ["Grupo Nortis", "FGMF", "Coordenação", "Ambientação"], "paras": ["Três empreendimentos em que atuei dentro de equipes de projeto: coordenação e adaptação de plantas, compatibilização entre disciplinas e detalhamento de áreas de convívio."], "thumb": "img/tess-fachada.jpg", "thumbPos": "50% 30%", "blocks": [{"t": "sub", "title": "Casa São Paulo Alto de Pinheiros", "meta": "Grupo Nortis"}, {"t": "text", "text": "Durante meu estágio no Grupo Nortis, participei da coordenação do projeto Casa São Paulo, acompanhando reuniões de alinhamento técnico e de personalização de unidades. Minhas responsabilidades incluíram visitas periódicas ao empreendimento para conferência de medidas e acompanhamento de obra, além do desenvolvimento das plantas técnicas encaminhadas às equipes de arquitetura dos proprietários, viabilizando a adaptação do layout interno dos apartamentos ao gosto de cada cliente."}, {"t": "grid", "cols": 1, "items": [{"src": "img/casasp-implantacao.jpg", "alt": "Perspectiva ilustrada da implantação geral com seis casas", "cap": "Perspectiva ilustrada da implantação geral", "span": false}]}, {"t": "grid", "cols": 2, "items": [{"src": "img/casasp-subsolo.jpg", "alt": "Planta do subsolo", "cap": "Planta subsolo", "span": false}, {"src": "img/casasp-terreo.jpg", "alt": "Planta do pavimento térreo", "cap": "Planta térreo", "span": false}, {"src": "img/casasp-pav1.jpg", "alt": "Planta do primeiro pavimento", "cap": "Planta 1º pavimento", "span": false}, {"src": "img/casasp-rooftop.jpg", "alt": "Planta do rooftop", "cap": "Planta rooftop", "span": false}]}, {"t": "sub", "title": "Tess Brooklin", "meta": "Grupo Nortis · Aflalo/Gasperini Arquitetos"}, {"t": "text", "text": "Durante meu período de estágio, participei ativamente da coordenação e compatibilização de projetos do Tess Brooklin, um empreendimento residencial de alto padrão em São Paulo. Auxiliei no cruzamento de informações entre as diversas disciplinas (arquitetura, estrutura e instalações) para o projeto assinado pela Aflalo/Gasperini Arquitetos. Além de focar na antecipação de interferências técnicas e no alinhamento construtivo, também realizei visita técnica à fábrica responsável pela produção da maquete física do empreendimento, acompanhando de perto a materialização do conceito arquitetônico e comercial do projeto."}, {"t": "grid", "cols": 3, "items": [{"src": "img/tess-fachada.jpg", "alt": "Render da torre residencial ao entardecer, com varandas ajardinadas", "cap": "Fachada", "span": false}, {"src": "img/tess-implantacao.jpg", "alt": "Implantação entre as ruas Nova York e Michigan, com piscina, quadra e áreas de lazer", "cap": "Implantação", "span": false}, {"src": "img/tess-pav1.jpg", "alt": "Planta do primeiro pavimento com deck, piscina e áreas de convivência", "cap": "1º pavimento", "span": false}]}, {"t": "sub", "title": "Edifício Malbec", "meta": "FGMF"}, {"t": "text", "text": "Durante meu estágio no FGMF, tive participação direta no detalhamento e ambientação dos espaços de convívio do projeto Malbec, com foco na Recepção, Wine Bars (subsolo e 1º pavimento) e Rooftop. Minhas responsabilidades incluíram o levantamento técnico de acabamentos, a elaboração das planilhas de quantitativos e a seleção de peças de mobiliário, ajudando a assegurar a harmonia visual, a viabilidade técnica e a funcionalidade exigidas para os ambientes de alto padrão do edifício."}, {"t": "grid", "cols": 2, "items": [{"src": "img/malbec-fachada.jpg", "alt": "Fachada do Edifício Malbec com brises de madeira", "cap": "Fachada", "span": true}, {"src": "img/malbec-winebar.jpg", "alt": "Wine bar com mesa longa, adegas iluminadas e painéis de madeira", "cap": "Wine bar", "span": false}, {"src": "img/malbec-bar.jpg", "alt": "Bancada de bar do rooftop com vista para o mar e galeria de fotografias", "cap": "Bar · rooftop", "span": false}, {"src": "img/malbec-lounge.jpg", "alt": "Lounge com estante de madeira iluminada, pilares e tapete vermelho", "cap": "Lounge", "span": false}, {"src": "img/malbec-rooftop.jpg", "alt": "Rooftop com piscina rasa, espreguiçadeiras verdes e vista das montanhas", "cap": "Rooftop", "span": false}]}], "custom": false}, {"id": "alliance", "title": "Alliance Vila Mascote", "tags": ["ArchiCAD", "Projeto executivo", "Reforma"], "paras": ["Desenvolvimento completo do projeto arquitetônico para a unidade da academia de Jiu-Jitsu Alliance na Vila Mascote, em São Paulo. O escopo abrangeu desde o estudo preliminar e layout funcional até o projeto executivo e modelagem 3D em ArchiCAD, priorizando a otimização dos fluxos entre recepção, vestiários e área de tatames, além do conforto térmico, acústico e identidade visual alinhada aos padrões da rede."], "thumb": "img/alliance-render-2.jpg", "thumbPos": "", "blocks": [{"t": "grid", "cols": 1, "items": [{"src": "img/alliance-render-2.jpg", "alt": "Render da recepção com letreiro Alliance Jiu Jitsu Mascote, bancos de madeira e área de tatame", "cap": "Render · recepção e tatame", "span": false}]}, {"t": "grid", "cols": 2, "items": [{"src": "img/alliance-render-1.jpg", "alt": "Render do salão de treino com estrutura metálica aparente e luminárias lineares", "cap": "Render · salão de treino", "span": false}, {"src": "img/alliance-render-3.jpg", "alt": "Render da sala de espera com sofá em L e mesa infantil", "cap": "Render · espera", "span": false}]}, {"t": "sub", "title": "Plantas", "meta": ""}, {"t": "grid", "cols": 1, "items": [{"src": "img/alliance-layout.jpg", "alt": "Planta de layout do térreo e do primeiro pavimento", "cap": "Planta de layout · térreo e 1º pavimento", "span": false}]}, {"t": "grid", "cols": 2, "items": [{"src": "img/alliance-demolicao.jpg", "alt": "Planta de demolição com paredes a demolir em vermelho", "cap": "Planta de demolição", "span": false}, {"src": "img/alliance-construir.jpg", "alt": "Planta de construir com cotas, vistas da fachada e dos fundos", "cap": "Planta de construir e vistas", "span": false}]}], "custom": false}]}</script>
+<script id="app">(function(){
+'use strict';
+var siteEl=document.getElementById('site');
+var PRISTINE=siteEl.outerHTML;               /* marcação original, antes de qualquer render */
+var HEAD="<title>Brayan Santos — Portfólio</title>\n<meta name=\"claude:viewport-fit-sides\" content=\"cover\">\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Sora:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap\">";
+var state;
+try{state=JSON.parse(document.getElementById('state').textContent);}catch(e){state=null;}
+if(!state||!Array.isArray(state.projects))state={projects:[]};
+var idxEl=document.getElementById('idx'),listEl=document.getElementById('projlist'),countEl=document.getElementById('count');
+var art=null,assetsApi=null,canEdit=false,statusEl=null;
+
+function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function okSrc(s){return typeof s==='string'&&(s.indexOf('/_blob/')===0||s.indexOf('img/')===0||/^https:\/\//.test(s));}
+function newId(){return 'p-'+Date.now().toString(36);}
+
+/* ---------- render ---------- */
+function figure(it){
+  var f=mk('figure','shot'+(it.span?' span2':''));
+  var b=mk('button');b.type='button';
+  var im=mk('img');im.loading='lazy';im.alt=it.alt||it.cap||'';if(okSrc(it.src))im.src=it.src;
+  b.appendChild(im);f.appendChild(b);
+  if(it.cap)f.appendChild(mk('figcaption',null,it.cap));
+  return f;
+}
+function article(p,i){
+  var a=mk('article','proj');a.id=p.id;
+  if(canEdit)a.appendChild(tools(p,i));
+  var head=mk('div','proj-head'),l=mk('div'),r=mk('div');
+  l.appendChild(mk('span','mono','Projeto '+(i+1)));
+  l.appendChild(mk('h2',null,p.title));
+  if(p.tags&&p.tags.length){var ul=mk('ul','tags');p.tags.forEach(function(t){ul.appendChild(mk('li',null,t));});l.appendChild(ul);}
+  (p.paras||[]).forEach(function(t){r.appendChild(mk('p',null,t));});
+  head.appendChild(l);head.appendChild(r);a.appendChild(head);
+  (p.blocks||[]).forEach(function(b){
+    if(b.t==='sub'){var h=mk('h3','sub',b.title);if(b.meta){h.appendChild(document.createTextNode(' '));h.appendChild(mk('span','mono',b.meta));}a.appendChild(h);}
+    else if(b.t==='text'){a.appendChild(mk('p','sub-text',b.text));}
+    else if(b.t==='grid'){var g=mk('div','grid g'+(b.cols||1));(b.items||[]).forEach(function(it){g.appendChild(figure(it));});a.appendChild(g);}
+  });
+  return a;
+}
+function render(){
+  idxEl.textContent='';listEl.textContent='';
+  var n=state.projects.length;
+  countEl.textContent=n===1?'1 projeto':n+' projetos';
+  if(!n)listEl.appendChild(mk('p','empty-note','Nenhum projeto publicado ainda.'));
+  state.projects.forEach(function(p,i){
+    var a=mk('a');a.href='#'+p.id;
+    var th=mk('div','th');
+    if(okSrc(p.thumb)){var im=mk('img');im.src=p.thumb;im.alt='';im.loading='lazy';if(p.thumbPos)im.style.objectPosition=p.thumbPos;th.appendChild(im);}
+    a.appendChild(th);a.appendChild(mk('span','mono','Projeto '+(i+1)));a.appendChild(mk('span','t',p.title));
+    idxEl.appendChild(a);
+    listEl.appendChild(article(p,i));
+  });
+}
+
+/* ---------- lightbox e cópia ---------- */
+var lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbcap=document.getElementById('lbcap');
+var list=[],idx=0,opener=null;
+function lbShow(){var f=list[idx],i=f.querySelector('img'),c=f.querySelector('figcaption');lbimg.src=i.currentSrc||i.src;lbimg.alt=i.alt;lbcap.textContent=(c?c.textContent:'')+'  ('+(idx+1)+'/'+list.length+')';}
+function lbOpen(fig){var g=fig.closest('article');list=[].slice.call(g.querySelectorAll('figure.shot'));idx=list.indexOf(fig);opener=fig.querySelector('button');lbShow();lb.classList.add('on');document.getElementById('lbclose').focus();}
+function lbClose(){lb.classList.remove('on');lbimg.removeAttribute('src');if(opener)opener.focus();}
+function lbStep(d){idx=(idx+d+list.length)%list.length;lbShow();}
+siteEl.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('figure.shot button');
+  if(b){lbOpen(b.closest('figure'));return;}
+  var c=e.target.closest&&e.target.closest('[data-copy]');
+  if(c){
+    var t=c.getAttribute('data-copy'),old=c.textContent;
+    var done=function(){c.textContent='Copiado';setTimeout(function(){c.textContent=old;},1400);};
+    var fb=function(){var el=c.previousElementSibling,r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);c.textContent='Selecionado';setTimeout(function(){c.textContent=old;},1400);};
+    try{navigator.clipboard.writeText(t).then(done,fb);}catch(x){fb();}
+  }
+});
+document.getElementById('lbclose').addEventListener('click',lbClose);
+document.getElementById('lbprev').addEventListener('click',function(){lbStep(-1);});
+document.getElementById('lbnext').addEventListener('click',function(){lbStep(1);});
+lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('stage'))lbClose();});
+document.addEventListener('keydown',function(e){
+  if(lb.classList.contains('on')){if(e.key==='Escape')lbClose();else if(e.key==='ArrowRight')lbStep(1);else if(e.key==='ArrowLeft')lbStep(-1);}
+  else if(modal&&modal.classList.contains('on')&&e.key==='Escape')closeForm();
+});
+
+/* ---------- salvar: o documento inteiro é regenerado a partir do estado ---------- */
+var RESET_FALLBACK=':root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}';
+function getReset(){
+  var ss=[].slice.call(document.head.querySelectorAll('style'));
+  for(var i=0;i<ss.length;i++){if(/safe-area-inset/.test(ss[i].textContent)&&ss[i].id!=='st')return ss[i].textContent;}
+  return RESET_FALLBACK;
+}
+function buildDoc(){
+  var css=document.getElementById('st').textContent;
+  var js=document.getElementById('app').textContent;
+  var data=JSON.stringify(state).replace(/</g,'\\u003c');
+  var end='<'+'/script>';
+  return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>'+getReset()+'</style></head><body>'
+    +HEAD+'<style id="st">'+css+'</style>'+PRISTINE
+    +'<script id="state" type="application/json">'+data+end
+    +'<script id="app">'+js+end+'</body></html>';
+}
+function say(t,err){if(statusEl)statusEl.textContent=t;if(msgEl){msgEl.textContent=t;msgEl.className='msg'+(err?' err':'');}}
+function save(){
+  render();
+  if(!art)return;
+  say('Salvando…');
+  return art.publish(buildDoc()).then(function(){say('Salvo. A página vai recarregar.');},function(err){
+    var c=err&&err.code;
+    say(c==='conflict'?'Outra versão foi publicada; a página vai recarregar.':(c==='not_writer'||c==='not_granted')?'Você não tem permissão para salvar.':'Não foi possível salvar ('+(c||'erro')+').',true);
+  });
+}
+
+/* ---------- edição (só aparece para quem pode editar a página) ---------- */
+var modal,fTitle,fTags,fDesc,fCols,fFiles,rowsEl,imgBox,msgEl,saveBtn,mdTitle,draft;
+function tools(p,i){
+  var t=mk('div','ed-tools');t.appendChild(mk('span','mono','Projeto '+(i+1)));
+  function btn(txt,cls,fn){var b=mk('button','btn'+(cls?' '+cls:''),txt);b.type='button';b.onclick=fn;t.appendChild(b);return b;}
+  btn('Editar','',function(){openForm(i);});
+  var up=btn('Subir','',function(){move(i,-1);});up.disabled=i===0;
+  var dn=btn('Descer','',function(){move(i,1);});dn.disabled=i===state.projects.length-1;
+  var del=btn('Excluir','danger',function(){
+    if(del.dataset.armed){state.projects.splice(i,1);save();return;}
+    del.dataset.armed='1';del.textContent='Confirmar exclusão';
+    setTimeout(function(){if(del.isConnected){delete del.dataset.armed;del.textContent='Excluir';}},4000);
+  });
+  return t;
+}
+function move(i,d){var j=i+d;if(j<0||j>=state.projects.length)return;var x=state.projects[i];state.projects[i]=state.projects[j];state.projects[j]=x;save();}
+function buildEditUI(){
+  document.body.classList.add('has-bar');
+  var bar=mk('div','edbar');
+  var tg=mk('button','btn','Editar portfólio');tg.type='button';
+  var nw=mk('button','btn pri','Novo projeto');nw.type='button';nw.hidden=true;
+  statusEl=mk('span','st','');statusEl.setAttribute('aria-live','polite');
+  tg.onclick=function(){var on=document.body.classList.toggle('editing');tg.textContent=on?'Concluir edição':'Editar portfólio';nw.hidden=!on;};
+  nw.onclick=function(){openForm(null);};
+  bar.appendChild(tg);bar.appendChild(nw);bar.appendChild(statusEl);
+  document.body.appendChild(bar);
+  buildModal();
+}
+function field(id,label,el,hint){
+  var l=mk('label',null,label);l.setAttribute('for',id);el.id=id;l.appendChild(el);
+  if(hint)l.appendChild(mk('span','hint',hint));
+  return l;
+}
+function buildModal(){
+  modal=mk('div','modal');modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','md-title');
+  var form=mk('form');form.noValidate=true;
+  mdTitle=mk('h2',null,'Novo projeto');mdTitle.id='md-title';form.appendChild(mdTitle);
+  fTitle=mk('input');fTitle.type='text';fTitle.maxLength=120;
+  form.appendChild(field('f-title','Título',fTitle));
+  fTags=mk('input');fTags.type='text';
+  form.appendChild(field('f-tags','Etiquetas',fTags,'Separe por vírgula. Ex.: ArchiCAD, Residencial, Render'));
+  fDesc=mk('textarea');
+  form.appendChild(field('f-desc','Descrição',fDesc,'Deixe uma linha em branco para separar parágrafos.'));
+  imgBox=mk('div');imgBox.style.display='grid';imgBox.style.gap='14px';
+  fCols=mk('select');[['1','1 coluna (imagens grandes)'],['2','2 colunas'],['3','3 colunas']].forEach(function(o){var op=mk('option',null,o[1]);op.value=o[0];fCols.appendChild(op);});
+  imgBox.appendChild(field('f-cols','Layout das imagens',fCols));
+  fFiles=mk('input');fFiles.type='file';fFiles.accept='image/*';fFiles.multiple=true;
+  imgBox.appendChild(field('f-files','Adicionar imagens',fFiles,'Renders, plantas, cortes, fotos. As imagens são reduzidas para carregar rápido.'));
+  rowsEl=mk('div','rows');imgBox.appendChild(rowsEl);
+  form.appendChild(imgBox);
+  var act=mk('div','actions');msgEl=mk('span','msg','');msgEl.setAttribute('aria-live','polite');
+  var cancel=mk('button','btn','Cancelar');cancel.type='button';cancel.onclick=closeForm;
+  saveBtn=mk('button','btn pri','Salvar e publicar');saveBtn.type='submit';
+  act.appendChild(msgEl);act.appendChild(cancel);act.appendChild(saveBtn);form.appendChild(act);
+  form.addEventListener('submit',submit);
+  fFiles.addEventListener('change',function(){
+    [].slice.call(fFiles.files).forEach(function(f){if(/^image\//.test(f.type))draft.items.push({file:f,preview:URL.createObjectURL(f),cap:'',span:false});});
+    fFiles.value='';drawRows();
+  });
+  modal.appendChild(form);
+  modal.addEventListener('mousedown',function(e){if(e.target===modal)closeForm();});
+  document.body.appendChild(modal);
+}
+function drawRows(){
+  rowsEl.textContent='';
+  draft.items.forEach(function(it,k){
+    var r=mk('div','row');
+    var im=mk('img');im.alt='';im.src=it.preview||it.src||'';r.appendChild(im);
+    var f=mk('div','f');
+    var c=mk('input');c.type='text';c.placeholder='Legenda (opcional)';c.value=it.cap||'';c.setAttribute('aria-label','Legenda da imagem '+(k+1));
+    c.oninput=function(){it.cap=c.value;};f.appendChild(c);
+    var w=mk('label','chk');var cb=mk('input');cb.type='checkbox';cb.checked=!!it.span;cb.onchange=function(){it.span=cb.checked;};w.appendChild(cb);w.appendChild(document.createTextNode('Largura total'));f.appendChild(w);
+    function b(txt,lab,fn,dis){var x=mk('button','btn',txt);x.type='button';x.setAttribute('aria-label',lab);x.disabled=!!dis;x.onclick=fn;f.appendChild(x);}
+    b('↑','Subir imagem',function(){swap(k,k-1);},k===0);
+    b('↓','Descer imagem',function(){swap(k,k+1);},k===draft.items.length-1);
+    b('×','Remover imagem',function(){draft.items.splice(k,1);drawRows();});
+    r.appendChild(f);rowsEl.appendChild(r);
+  });
+}
+function swap(a,b){var x=draft.items[a];draft.items[a]=draft.items[b];draft.items[b]=x;drawRows();}
+function openForm(i){
+  var p=i==null?null:state.projects[i];
+  draft={idx:i,items:[]};
+  mdTitle.textContent=p?'Editar projeto':'Novo projeto';
+  fTitle.value=p?p.title:'';fTags.value=p&&p.tags?p.tags.join(', '):'';fDesc.value=p&&p.paras?p.paras.join('\n\n'):'';
+  var custom=!p||p.custom;imgBox.style.display=custom?'grid':'none';
+  if(p&&p.custom&&p.blocks&&p.blocks[0]){fCols.value=String(p.blocks[0].cols||2);draft.items=p.blocks[0].items.map(function(it){return{src:it.src,cap:it.cap||'',span:!!it.span};});}
+  else fCols.value='2';
+  drawRows();say('');saveBtn.disabled=false;
+  modal.classList.add('on');fTitle.focus();
+}
+function closeForm(){modal.classList.remove('on');(draft&&draft.items||[]).forEach(function(it){if(it.preview)URL.revokeObjectURL(it.preview);});}
+function shrink(file){
+  return createImageBitmap(file).then(function(bm){
+    var m=Math.max(bm.width,bm.height),k=m>1800?1800/m:1;
+    var c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);
+    var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(bm,0,0,c.width,c.height);
+    return new Promise(function(res,rej){c.toBlob(function(b){b?res(b):rej(new Error('img'));},'image/jpeg',.86);});
+  });
+}
+async function submit(e){
+  e.preventDefault();
+  var title=fTitle.value.trim();
+  if(!title){say('Dê um título ao projeto.',true);fTitle.focus();return;}
+  var isNew=draft.idx==null;
+  var p=isNew?{id:newId(),custom:true,blocks:[],tags:[],paras:[],thumb:'',thumbPos:''}:state.projects[draft.idx];
+  if(p.custom){
+    if(draft.items.some(function(it){return it.file;})&&!assetsApi){say('Não foi possível enviar imagens nesta sessão.',true);return;}
+    saveBtn.disabled=true;
+    try{
+      var n=0;
+      for(var k=0;k<draft.items.length;k++){
+        var it=draft.items[k];
+        if(it.file){say('Enviando imagem '+(++n)+'…');var blob=await shrink(it.file);var r=await assetsApi.upload(blob,{type:blob.type});it.src='/_blob/'+r.id;it.file=null;}
+      }
+    }catch(err){saveBtn.disabled=false;say('Falha ao enviar a imagem ('+((err&&err.code)||'erro')+').',true);return;}
+  }
+  p.title=title;
+  p.tags=fTags.value.split(',').map(function(s){return s.trim();}).filter(Boolean);
+  p.paras=fDesc.value.split(/\n\s*\n/).map(function(s){return s.trim();}).filter(Boolean);
+  if(p.custom){
+    var items=draft.items.filter(function(it){return it.src;}).map(function(it){return{src:it.src,alt:it.cap||title,cap:it.cap||'',span:!!it.span};});
+    p.blocks=items.length?[{t:'grid',cols:+fCols.value,items:items}]:[];
+    p.thumb=items.length?items[0].src:'';p.thumbPos='';
+  }
+  if(isNew)state.projects.push(p);
+  closeForm();
+  save();
+}
+
+/* ---------- início ---------- */
+render();
+if(window.claude&&typeof window.claude.use==='function'){
+  Promise.all([window.claude.use('user'),window.claude.use('artifact'),window.claude.use('assets')]).then(function(r){
+    var u=r[0];art=r[1];assetsApi=r[2];
+    if(!u||!art)return;
+    return Promise.all([u.isOwner(),u.canEdit()]).then(function(v){
+      if(v[0]||v[1]){canEdit=true;buildEditUI();render();}
+    });
+  }).catch(function(){});
+}
+})();
+</script>
+
+</body>
+</html>
